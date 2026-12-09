@@ -46,3 +46,7 @@ Thumbs.db
 # CFD state and unit worktrees (never committed)
 .rpi/
 worktrees/
+
+# Next.js
+.next/
+next-env.d.ts

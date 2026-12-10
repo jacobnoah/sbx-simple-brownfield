@@ -1,0 +1,443 @@
+/* Header */
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.headerInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* New task form */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+
+.panelHeading {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titleField {
+  flex: 3 1 280px;
+}
+
+.listField {
+  flex: 1 1 150px;
+}
+
+.priorityField {
+  flex: 1 1 140px;
+}
+
+.dueField {
+  flex: 1 1 160px;
+}
+
+.notesField {
+  flex: 999 1 400px;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.label {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.optional,
+.counter {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.counter {
+  font-size: 12px;
+}
+
+.input,
+.textarea {
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.input {
+  height: 44px;
+  padding: 0 10px;
+}
+
+input.input[type="text"] {
+  padding: 0 12px;
+}
+
+.input[aria-invalid="true"] {
+  border-color: #c8372d;
+}
+
+.textarea {
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid #f1c4c0;
+  background: #fdf1f0;
+  border-radius: 8px;
+  color: #8e1f17;
+}
+
+.alertIcon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.alertLead {
+  font-weight: 600;
+}
+
+/* Board */
+
+.boardScroll {
+  overflow-x: auto;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: start;
+  min-width: 1150px;
+}
+
+.column {
+  background: var(--column);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 6px;
+}
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.columnHeading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-todo {
+  background: #8a919c;
+}
+
+.dot-inProgress {
+  background: #2f5bd8;
+}
+
+.dot-blocked {
+  background: #c26a14;
+}
+
+.dot-done {
+  background: #1f8a4c;
+}
+
+.dot-cancelled {
+  background: #b7bcc4;
+}
+
+.count {
+  min-width: 24px;
+  text-align: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  padding: 16px 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cancelled {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12px;
+}
+
+.chip {
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.chip-low {
+  background: #eef0f3;
+  color: #3f4652;
+}
+
+.chip-normal {
+  background: #e6ecfb;
+  color: #24449e;
+}
+
+.chip-high {
+  background: #fcebd9;
+  color: #874610;
+}
+
+.chip-urgent {
+  background: #fbe4e2;
+  color: #9b2017;
+}
+
+.due-none {
+  color: var(--muted);
+}
+
+.due-plain {
+  color: var(--text-2);
+}
+
+.due-today {
+  color: #874610;
+}
+
+.due-overdue {
+  color: var(--danger);
+}
+
+.listName {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+/* API down */
+
+.downWrap {
+  padding: 40px 0 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.down {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  line-height: 1.5;
+}
+
+.downIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #fdf1f0;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.downHeading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.downText {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.code {
+  background: #eef0f3;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.downSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--ground);
+  border-radius: 8px;
+}
+
+.downStepsHeading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.downHint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.downActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.downReason {
+  font-size: 12px;
+  color: var(--muted);
+}

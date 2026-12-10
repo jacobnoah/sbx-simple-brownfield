@@ -1,0 +1,64 @@
+:root {
+  --ground: #f6f7f9;
+  --surface: #ffffff;
+  --column: #edeff3;
+  --border: #e3e6eb;
+  --field-border: #c9ced6;
+  --text: #16181d;
+  --text-2: #3a404b;
+  --muted: #5b6270;
+  --accent: #2f5bd8;
+  --link: #2448b8;
+  --link-hover: #1a3590;
+  --danger: #9b2017;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}

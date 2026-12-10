@@ -9,6 +9,12 @@ publish/
 *.binlog
 node_modules/
 
+# Web app (web/)
+web/node_modules/
+web/.next/
+web/next-env.d.ts
+web/*.tsbuildinfo
+
 # Test + coverage
 TestResults/
 coverage/

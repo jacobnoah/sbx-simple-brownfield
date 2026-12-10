@@ -56,6 +56,34 @@ Interactive API docs are at <http://localhost:5090/scalar>.
 Feature endpoints are mounted under the `App:FeatureRoutePrefix` prefix, `/api`
 by default.
 
+## Web app
+
+`web/` holds a Next.js board for this API: one column per task status and a form
+that creates tasks. It needs Node.js 22.18 or newer, because `npm test` runs TypeScript directly. Every API call runs on the
+Next.js server, so the API needs no CORS setup. The web app reads the API
+address only from the `API_URL` environment variable.
+
+Run the API in one terminal:
+
+```sh
+dotnet run --project src/Taskboard.Api
+```
+
+Run the web app in a second terminal, pointing `API_URL` at the API:
+
+```sh
+cd web
+npm install
+API_URL=http://localhost:5090 npm run dev -- --port 3000
+```
+
+In PowerShell, set the variable first with `$env:API_URL = "http://localhost:5090"`.
+Open <http://localhost:3000>. With a fresh API the board shows the 20 seed tasks:
+13 todo, 2 in progress, 1 blocked, 3 done and 1 cancelled. If the API is not
+running, the page shows an error panel with the address it tried.
+
+`npm run build`, `npm run lint` and `npm test` are the checks for `web/`.
+
 ## The domain
 
 Two records, in `src/Taskboard.Api/Domain/`:
@@ -234,6 +262,7 @@ tests/Taskboard.Api.Tests/
   SmokeTests.cs                   boots the app, hits /health and /scalar
   Features/Tasks/                 the tasks feature's tests
   Features/Lists/                 the lists feature's tests
+web/                              Next.js board and new task form over the API
 .sandbox/                         labels and issue seeds used to provision the sandbox repo
 ```
 
